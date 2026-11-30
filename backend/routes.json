@@ -1,0 +1,204 @@
+{
+  "_comment": "Real Kolkata bus routes serving Jadavpur 8B Terminus and surrounding hubs with real coordinates",
+  "speed_mps": 6.5,
+  "routes": [
+    {
+      "id": "E-1",
+      "name": "Jadavpur 8B → Howrah Station",
+      "category": "WBTC",
+      "bus_type": "Non-AC",
+      "buses": 3,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "JAD-JU", "name": "Jadavpur University", "lat": 22.4996, "lng": 88.3712 },
+        { "id": "DHA-ST", "name": "Dhakuria Station", "lat": 22.5085, "lng": 88.3654 },
+        { "id": "GOL-PK", "name": "Golpark", "lat": 22.5152, "lng": 88.3638 },
+        { "id": "RSH-MR", "name": "Rashbehari More", "lat": 22.5186, "lng": 88.3512 },
+        { "id": "KAL-GH", "name": "Kalighat", "lat": 22.5204, "lng": 88.3448 },
+        { "id": "HAZ-MR", "name": "Hazra More", "lat": 22.5262, "lng": 88.3475 },
+        { "id": "EXI-MR", "name": "Rabindra Sadan (Exide)", "lat": 22.5398, "lng": 88.3488 },
+        { "id": "ESP-CT", "name": "Esplanade", "lat": 22.5645, "lng": 88.3518 },
+        { "id": "BBD-BG", "name": "BBD Bagh", "lat": 22.5714, "lng": 88.3496 },
+        { "id": "HWH-ST", "name": "Howrah Station", "lat": 22.5852, "lng": 88.3432 }
+      ]
+    },
+    {
+      "id": "AC-1",
+      "name": "Jadavpur 8B → Howrah Station (AC)",
+      "category": "WBTC",
+      "bus_type": "AC",
+      "buses": 2,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "SOU-CT", "name": "South City Mall", "lat": 22.5015, "lng": 88.3615 },
+        { "id": "LRD-MR", "name": "Lords More", "lat": 22.5032, "lng": 88.3562 },
+        { "id": "TOL-PH", "name": "Tollygunge Phari", "lat": 22.5082, "lng": 88.3478 },
+        { "id": "RSH-MR", "name": "Rashbehari More", "lat": 22.5186, "lng": 88.3512 },
+        { "id": "HAZ-MR", "name": "Hazra More", "lat": 22.5262, "lng": 88.3475 },
+        { "id": "EXI-MR", "name": "Rabindra Sadan (Exide)", "lat": 22.5398, "lng": 88.3488 },
+        { "id": "ESP-CT", "name": "Esplanade", "lat": 22.5645, "lng": 88.3518 },
+        { "id": "HWH-ST", "name": "Howrah Station", "lat": 22.5852, "lng": 88.3432 }
+      ]
+    },
+    {
+      "id": "S-31",
+      "name": "Jadavpur 8B ⇄ Behala Chowrasta",
+      "category": "WBTC",
+      "bus_type": "Non-AC",
+      "buses": 2,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "JAD-PS", "name": "Jadavpur Police Station", "lat": 22.4975, "lng": 88.3652 },
+        { "id": "SOU-CT", "name": "South City Mall", "lat": 22.5015, "lng": 88.3615 },
+        { "id": "LRD-MR", "name": "Lords More", "lat": 22.5032, "lng": 88.3562 },
+        { "id": "TOL-MT", "name": "Tollygunge Metro (Mahanayak Uttam Kumar)", "lat": 22.4995, "lng": 88.3458 },
+        { "id": "KAR-BH", "name": "Karunamoyee (Behala)", "lat": 22.4982, "lng": 88.3364 },
+        { "id": "SKH-BZ", "name": "Sakher Bazar", "lat": 22.4965, "lng": 88.3225 },
+        { "id": "BEH-CH", "name": "Behala Chowrasta", "lat": 22.4952, "lng": 88.3142 }
+      ]
+    },
+    {
+      "id": "AC-31",
+      "name": "Jadavpur 8B ⇄ Behala Chowrasta (AC)",
+      "category": "WBTC",
+      "bus_type": "AC",
+      "buses": 2,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "SOU-CT", "name": "South City Mall", "lat": 22.5015, "lng": 88.3615 },
+        { "id": "TOL-MT", "name": "Tollygunge Metro", "lat": 22.4995, "lng": 88.3458 },
+        { "id": "KAR-BH", "name": "Karunamoyee (Behala)", "lat": 22.4982, "lng": 88.3364 },
+        { "id": "BEH-CH", "name": "Behala Chowrasta", "lat": 22.4952, "lng": 88.3142 }
+      ]
+    },
+    {
+      "id": "S-9",
+      "name": "Jadavpur 8B → Karunamoyee (Salt Lake)",
+      "category": "WBTC",
+      "bus_type": "Non-AC",
+      "buses": 3,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "SUL-MR", "name": "Sulekha More", "lat": 22.4955, "lng": 88.3725 },
+        { "id": "SAN-PS", "name": "Santoshpur", "lat": 22.4968, "lng": 88.3842 },
+        { "id": "AJY-NG", "name": "Ajaynagar Bypass", "lat": 22.4942, "lng": 88.3965 },
+        { "id": "MUK-BY", "name": "Mukundapur", "lat": 22.5028, "lng": 88.3982 },
+        { "id": "RUB-BY", "name": "Ruby Hospital", "lat": 22.5135, "lng": 88.3995 },
+        { "id": "SCI-CT", "name": "Science City", "lat": 22.5402, "lng": 88.3958 },
+        { "id": "CHN-GH", "name": "Chingrighata", "lat": 22.5654, "lng": 88.4012 },
+        { "id": "SLK-ST", "name": "Salt Lake Stadium", "lat": 22.5702, "lng": 88.4068 },
+        { "id": "KAR-SL", "name": "Karunamoyee (Salt Lake)", "lat": 22.5862, "lng": 88.4185 }
+      ]
+    },
+    {
+      "id": "AC-9B",
+      "name": "Jadavpur 8B → Amity University (New Town)",
+      "category": "WBTC",
+      "bus_type": "AC",
+      "buses": 2,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "SUL-MR", "name": "Sulekha More", "lat": 22.4955, "lng": 88.3725 },
+        { "id": "RUB-BY", "name": "Ruby Hospital", "lat": 22.5135, "lng": 88.3995 },
+        { "id": "SCI-CT", "name": "Science City", "lat": 22.5402, "lng": 88.3958 },
+        { "id": "SEC-V", "name": "Sector V (Salt Lake)", "lat": 22.5802, "lng": 88.4325 },
+        { "id": "NWT-GT", "name": "New Town Gate / Biswa Bangla", "lat": 22.5932, "lng": 88.4615 },
+        { "id": "AMT-UN", "name": "Amity University (New Town)", "lat": 22.6025, "lng": 88.4842 }
+      ]
+    },
+    {
+      "id": "1A",
+      "name": "Ramnagar ⇄ Mukundapur (via 8B)",
+      "category": "Private",
+      "bus_type": "Non-AC",
+      "buses": 2,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "RAM-NG", "name": "Ramnagar", "lat": 22.5285, "lng": 88.3125 },
+        { "id": "TOL-MT", "name": "Tollygunge Metro", "lat": 22.4995, "lng": 88.3458 },
+        { "id": "SOU-CT", "name": "South City Mall", "lat": 22.5015, "lng": 88.3615 },
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "SUL-MR", "name": "Sulekha More", "lat": 22.4955, "lng": 88.3725 },
+        { "id": "SAN-PS", "name": "Santoshpur", "lat": 22.4968, "lng": 88.3842 },
+        { "id": "MUK-BY", "name": "Mukundapur", "lat": 22.5028, "lng": 88.3982 }
+      ]
+    },
+    {
+      "id": "1B",
+      "name": "Ramnagar ⇄ Nayabad (via 8B)",
+      "category": "Private",
+      "bus_type": "Non-AC",
+      "buses": 2,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "RAM-NG", "name": "Ramnagar", "lat": 22.5285, "lng": 88.3125 },
+        { "id": "TOL-PH", "name": "Tollygunge Phari", "lat": 22.5082, "lng": 88.3478 },
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "SUL-MR", "name": "Sulekha More", "lat": 22.4955, "lng": 88.3725 },
+        { "id": "AJY-NG", "name": "Ajaynagar Bypass", "lat": 22.4942, "lng": 88.3965 },
+        { "id": "NAY-BD", "name": "Nayabad", "lat": 22.4865, "lng": 88.4025 }
+      ]
+    },
+    {
+      "id": "218",
+      "name": "Babughat ⇄ Baruipur (via 8B)",
+      "category": "Private",
+      "bus_type": "Non-AC",
+      "buses": 3,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "BAB-GT", "name": "Babughat", "lat": 22.5625, "lng": 88.3425 },
+        { "id": "EXI-MR", "name": "Rabindra Sadan (Exide)", "lat": 22.5398, "lng": 88.3488 },
+        { "id": "HAZ-MR", "name": "Hazra More", "lat": 22.5262, "lng": 88.3475 },
+        { "id": "GOL-PK", "name": "Golpark", "lat": 22.5152, "lng": 88.3638 },
+        { "id": "DHA-ST", "name": "Dhakuria", "lat": 22.5085, "lng": 88.3654 },
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "BAG-JT", "name": "Baghajatin More", "lat": 22.4875, "lng": 88.3742 },
+        { "id": "GAR-ST", "name": "Garia More", "lat": 22.4682, "lng": 88.3785 },
+        { "id": "BAR-PR", "name": "Baruipur", "lat": 22.3615, "lng": 88.4325 }
+      ]
+    },
+    {
+      "id": "S-103",
+      "name": "Jadavpur 8B ⇄ BBD Bagh",
+      "category": "Minibus",
+      "bus_type": "Non-AC",
+      "buses": 3,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "JAD-JU", "name": "Jadavpur University", "lat": 22.4996, "lng": 88.3712 },
+        { "id": "DHA-ST", "name": "Dhakuria Station", "lat": 22.5085, "lng": 88.3654 },
+        { "id": "GOL-PK", "name": "Golpark", "lat": 22.5152, "lng": 88.3638 },
+        { "id": "GAR-HT", "name": "Gariahat More", "lat": 22.5195, "lng": 88.3652 },
+        { "id": "PRK-CR", "name": "Park Circus", "lat": 22.5395, "lng": 88.3662 },
+        { "id": "ESP-CT", "name": "Esplanade", "lat": 22.5645, "lng": 88.3518 },
+        { "id": "BBD-BG", "name": "BBD Bagh", "lat": 22.5714, "lng": 88.3496 }
+      ]
+    },
+    {
+      "id": "S-101",
+      "name": "Garia More ⇄ BBD Bagh (via 8B)",
+      "category": "Minibus",
+      "bus_type": "Non-AC",
+      "buses": 2,
+      "stops_at_8b": true,
+      "stops": [
+        { "id": "GAR-ST", "name": "Garia More", "lat": 22.4682, "lng": 88.3785 },
+        { "id": "BAG-JT", "name": "Baghajatin More", "lat": 22.4875, "lng": 88.3742 },
+        { "id": "SUL-MR", "name": "Sulekha More", "lat": 22.4955, "lng": 88.3725 },
+        { "id": "JAD-8B", "name": "Jadavpur 8B Terminus", "lat": 22.4988, "lng": 88.3685 },
+        { "id": "DHA-ST", "name": "Dhakuria Station", "lat": 22.5085, "lng": 88.3654 },
+        { "id": "RSH-MR", "name": "Rashbehari More", "lat": 22.5186, "lng": 88.3512 },
+        { "id": "EXI-MR", "name": "Rabindra Sadan (Exide)", "lat": 22.5398, "lng": 88.3488 },
+        { "id": "BBD-BG", "name": "BBD Bagh", "lat": 22.5714, "lng": 88.3496 }
+      ]
+    }
+  ]
+}

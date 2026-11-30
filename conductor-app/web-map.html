@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body, html, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #F3EEFB; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .bus-pin {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 17px;
+      background: #FFFFFF;
+      border: 3px solid #5B13B9;
+      box-shadow: 0 4px 12px rgba(91, 19, 185, 0.45);
+      font-size: 16px;
+    }
+    .bus-age-badge {
+      position: absolute;
+      top: -10px;
+      right: -14px;
+      background: #5B13B9;
+      color: #fff;
+      font-weight: 800;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 8px;
+      border: 1.5px solid #fff;
+      white-space: nowrap;
+    }
+    .stop-marker {
+      width: 12px;
+      height: 12px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 3px solid #5B13B9;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+    .stop-marker-selected {
+      background: #5B13B9;
+      border: 3px solid #F59E0B;
+      width: 16px;
+      height: 16px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    let map = L.map('map', { zoomControl: false }).setView([22.4988, 88.3685], 13);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      subdomains: 'abcd'
+    }).addTo(map);
+
+    let routeBgLayer = null;
+    let routeLayer = null;
+    let stopsLayer = L.layerGroup().addTo(map);
+    let busesLayer = L.layerGroup().addTo(map);
+
+    window.updateRouteData = function(routeJson, busesJson, selectedStopId) {
+      const route = typeof routeJson === 'string' ? JSON.parse(routeJson) : routeJson;
+      const buses = typeof busesJson === 'string' ? JSON.parse(busesJson) : busesJson;
+
+      if (route && route.stops) {
+        const latlngs = route.stops.map(s => [s.lat, s.lng]);
+
+        if (routeBgLayer) map.removeLayer(routeBgLayer);
+        if (routeLayer) map.removeLayer(routeLayer);
+
+        routeBgLayer = L.polyline(latlngs, {
+          color: '#FFFFFF',
+          weight: 9,
+          opacity: 0.9,
+          lineJoin: 'round',
+          lineCap: 'round'
+        }).addTo(map);
+
+        routeLayer = L.polyline(latlngs, {
+          color: '#5B13B9',
+          weight: 5,
+          opacity: 0.95,
+          lineJoin: 'round',
+          lineCap: 'round'
+        }).addTo(map);
+
+        stopsLayer.clearLayers();
+        route.stops.forEach((stop) => {
+          const isSelected = selectedStopId === stop.id;
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="stop-marker ${isSelected ? 'stop-marker-selected' : ''}" title="${stop.name}"></div>`,
+            iconSize: [16, 16],
+            iconAnchor: [8, 8]
+          });
+          const m = L.marker([stop.lat, stop.lng], { icon: icon }).addTo(stopsLayer);
+          m.bindTooltip(stop.name, { direction: 'top', offset: [0, -8] });
+          m.on('click', () => {
+            if (window.parent && window.parent.onWebStopSelect) {
+              window.parent.onWebStopSelect(stop);
+            }
+          });
+        });
+      }
+
+      busesLayer.clearLayers();
+      if (buses && buses.length) {
+        buses.forEach(b => {
+          const badge = b.source === 'driver_gps' ? `${b.last_updated_sec || 2}s` : b.id.split('-').pop();
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="bus-pin">🚌<div class="bus-age-badge">${badge}</div></div>`,
+            iconSize: [34, 34],
+            iconAnchor: [17, 17]
+          });
+          const bm = L.marker([b.lat, b.lng], { icon: icon }).addTo(busesLayer);
+          bm.bindTooltip(`Bus ${b.id} (${b.source === 'driver_gps' ? 'Conductor GPS' : 'Est.'})`, { direction: 'top' });
+        });
+      }
+    };
+
+    window.fitRoute = function(routeJson) {
+      const route = typeof routeJson === 'string' ? JSON.parse(routeJson) : routeJson;
+      if (route && route.stops && route.stops.length) {
+        const bounds = L.latLngBounds(route.stops.map(s => [s.lat, s.lng]));
+        map.fitBounds(bounds, { padding: [50, 50] });
+      }
+    };
+
+    window.centerOnBus = function(busesJson, routeJson) {
+      const buses = typeof busesJson === 'string' ? JSON.parse(busesJson) : busesJson;
+      if (buses && buses.length > 0) {
+        map.setView([buses[0].lat, buses[0].lng], 15, { animate: true });
+      } else if (routeJson) {
+        window.fitRoute(routeJson);
+      }
+    };
+  </script>
+</body>
+</html>
